@@ -1,3 +1,5 @@
+import time
+import random
 from ..state import AgentState
 from ..tools.google_trends import get_interest_over_time
 from ..tools.google_news_search import search_google_news
@@ -30,8 +32,17 @@ def fetch_data(state: AgentState) -> AgentState:
 
     for keyword in keywords:
         print(f"  - 키워드 '{keyword}'에 대한 데이터 수집...")
+
+        print("Google Trend 데이터 수집...")
+        sleep_time = random.uniform(30, 60)
+        print(f"{sleep_time:.1f}초 대기...")
+        time.sleep(sleep_time)
         trend_data[keyword] = get_interest_over_time.invoke(keyword)
+
+        print("Google News 데이터 수집...")
         news_articles[keyword] = search_google_news.invoke(keyword)
+
+        print("Web Search 데이터 수집...")
         web_search_results[keyword] = search_web_with_tavily.invoke(keyword)
 
     state["trend_data"] = trend_data
